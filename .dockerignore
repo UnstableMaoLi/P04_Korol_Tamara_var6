@@ -1,0 +1,16 @@
+.git
+.github
+.gitignore
+.gitlab-ci.yml
+.venv
+venv
+.vscode
+.idea
+tests
+**/__pycache__
+.pytest_cache
+**/*.pyc
+**/*.pyo
+docs
+*.md
+requirements-dev.txt
