@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Run unit tests
+        run: python -m pytest -v
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build Docker image
+        run: docker build -t inpatient-p05:local .
+      - name: Run container and compare output
+        shell: bash
+        run: |
+          set -euo pipefail
+          python main.py > local-output.txt
+          docker run --rm inpatient-p05:local | tee container-output.txt
+          diff -u local-output.txt container-output.txt
+          echo "Output matches: local main.py and Docker container."
