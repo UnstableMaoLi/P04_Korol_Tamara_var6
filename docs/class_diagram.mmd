@@ -1,0 +1,32 @@
+classDiagram
+    direction LR
+    class Patient {
+        +patient_id: str
+        +full_name: str
+    }
+    class Hospitalization {
+        +patient: Patient
+        +admitted_at: datetime
+        +discharged_at: Optional~datetime~
+        +is_active() bool
+        +discharge(at: datetime) None
+    }
+    class Ward {
+        +ward_id: str
+        +capacity: int
+        -_hospitalizations: list
+        +active_hospitalizations() tuple
+        +available_beds() int
+        +admit(patient, at) Hospitalization
+        +discharge(patient_id, at) Hospitalization
+        +hospitalization_history() tuple
+    }
+    class Hospital {
+        -_wards: dict
+        +hospitalize(ward_id, patient, at) Hospitalization
+        +discharge(patient_id, at) Hospitalization
+        +available_beds_by_ward() dict
+    }
+    Hospital "1" *-- "1..*" Ward : містить
+    Ward "1" *-- "0..*" Hospitalization : зберігає
+    Hospitalization "0..*" --> "1" Patient : стосується

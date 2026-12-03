@@ -1,0 +1,40 @@
+digraph Inpatient {
+  graph [rankdir=LR, fontname="DejaVu Sans", bgcolor="white", pad=0.35,
+         nodesep=0.9, ranksep=1.0, splines=polyline];
+  node [shape=plain, fontname="DejaVu Sans"];
+  edge [color="#3F5262", fontname="DejaVu Sans", fontsize=11, penwidth=1.4];
+  Hospital [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#3F5262" CELLPADDING="8">
+    <TR><TD BGCOLOR="#E5F0F6"><B>Hospital</B></TD></TR>
+    <TR><TD ALIGN="LEFT">- _wards: dict&lt;str, Ward&gt;</TD></TR>
+    <HR/><TR><TD ALIGN="LEFT">+ hospitalize(ward_id, patient, at)</TD></TR>
+    <TR><TD ALIGN="LEFT">+ discharge(patient_id, at)</TD></TR>
+    <TR><TD ALIGN="LEFT">+ available_beds_by_ward()</TD></TR>
+  </TABLE>>];
+  Ward [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#3F5262" CELLPADDING="8">
+    <TR><TD BGCOLOR="#E5F0F6"><B>Ward</B></TD></TR>
+    <TR><TD ALIGN="LEFT">+ ward_id: str</TD></TR>
+    <TR><TD ALIGN="LEFT">+ capacity: int</TD></TR>
+    <TR><TD ALIGN="LEFT">- _hospitalizations: list</TD></TR>
+    <HR/><TR><TD ALIGN="LEFT">+ admit(patient, at)</TD></TR>
+    <TR><TD ALIGN="LEFT">+ discharge(patient_id, at)</TD></TR>
+    <TR><TD ALIGN="LEFT">+ available_beds()</TD></TR>
+    <TR><TD ALIGN="LEFT">+ active_hospitalizations()</TD></TR>
+    <TR><TD ALIGN="LEFT">+ hospitalization_history()</TD></TR>
+  </TABLE>>];
+  Hospitalization [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#3F5262" CELLPADDING="8">
+    <TR><TD BGCOLOR="#E5F0F6"><B>Hospitalization</B></TD></TR>
+    <TR><TD ALIGN="LEFT">+ patient: Patient</TD></TR>
+    <TR><TD ALIGN="LEFT">+ admitted_at: datetime</TD></TR>
+    <TR><TD ALIGN="LEFT">+ discharged_at: datetime | None</TD></TR>
+    <HR/><TR><TD ALIGN="LEFT">+ is_active()</TD></TR>
+    <TR><TD ALIGN="LEFT">+ discharge(at)</TD></TR>
+  </TABLE>>];
+  Patient [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" COLOR="#3F5262" CELLPADDING="8">
+    <TR><TD BGCOLOR="#E5F0F6"><B>Patient</B></TD></TR>
+    <TR><TD ALIGN="LEFT">+ patient_id: str</TD></TR>
+    <TR><TD ALIGN="LEFT">+ full_name: str</TD></TR>
+  </TABLE>>];
+  Hospital -> Ward [dir=back, arrowtail=diamond, taillabel="1", headlabel="1..*", label="композиція"];
+  Ward -> Hospitalization [dir=back, arrowtail=diamond, taillabel="1", headlabel="0..*", label="композиція"];
+  Hospitalization -> Patient [arrowhead=vee, taillabel="0..*", headlabel="1", label="асоціація"];
+}
